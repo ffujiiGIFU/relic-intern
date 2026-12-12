@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 
 export default defineConfig({
+  // GitHub Pages では /relic-intern/ 配下に置くため、ビルド時に BASE_PATH で切り替える（Vercel は / のまま）
+  base: process.env.BASE_PATH ?? "/",
   plugins: [react()],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
 });
