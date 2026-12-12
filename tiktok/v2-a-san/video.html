@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>TikTok 15秒動画</title>
+<style>
+@font-face{font-family:N;src:url(fonts/noto-sans-jp-japanese-500-normal.woff2);font-weight:500}
+@font-face{font-family:N;src:url(fonts/noto-sans-jp-japanese-700-normal.woff2);font-weight:700}
+@font-face{font-family:N;src:url(fonts/noto-sans-jp-japanese-900-normal.woff2);font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:N,sans-serif;color:#222;
+  transform-origin:0 0}
+.scene{position:absolute;inset:0;opacity:0}
+.center{position:absolute;left:80px;right:160px;text-align:center}
+.el{opacity:0;will-change:transform,opacity}
+/* scene backgrounds */
+#s1{background:linear-gradient(170deg,#2b3a55 0%,#18223a 100%);color:#fff}
+#s2{background:#f4ece2}
+#s3{background:linear-gradient(170deg,#fff5d6 0%,#ffe1a8 100%)}
+#s4{background:#e9f3ee}
+#s5{background:linear-gradient(170deg,#d6336c 0%,#a61e4d 100%);color:#fff}
+.big{white-space:nowrap;font-weight:900;font-size:104px;line-height:1.25;letter-spacing:.02em}
+.mid{white-space:nowrap;font-weight:700;font-size:64px;line-height:1.4}
+.small{font-weight:700;font-size:56px;line-height:1.45}
+.mark{background:linear-gradient(transparent 60%,#ffd43b 60%)}
+.pink{color:#d6336c}
+.chip{display:inline-block;background:#fff;border:6px solid #d6336c;border-radius:80px;padding:22px 54px;
+  font-weight:900;font-size:68px;color:#d6336c;margin:18px 0;box-shadow:0 10px 0 rgba(214,51,108,.18)}
+/* phone mock */
+#phone{position:absolute;left:190px;top:520px;width:620px;height:1100px;background:#1d1d1f;border-radius:70px;padding:22px}
+#screen{position:relative;width:100%;height:100%;background:#fff;border-radius:52px;overflow:hidden}
+.appbar{height:120px;background:#2f9e74;color:#fff;font-weight:900;font-size:38px;display:flex;align-items:center;justify-content:center}
+.prog{display:flex;gap:12px;padding:28px 40px 10px}
+.prog i{flex:1;height:14px;border-radius:7px;background:#dde5e1}
+.prog i.on{background:#2f9e74}
+.qwrap{position:absolute;left:0;right:0;top:190px;padding:0 40px}
+.qno{font-weight:900;font-size:34px;color:#2f9e74}
+.qtext{font-weight:900;font-size:44px;line-height:1.35;margin:12px 0 26px}
+.opt{border:4px solid #dde5e1;border-radius:24px;padding:22px 26px;font-weight:700;font-size:36px;margin-bottom:18px}
+.opt.sel{border-color:#2f9e74;background:#e6f6ef;color:#1f7a57}
+.res{position:absolute;left:0;right:0;top:120px;bottom:0;padding:34px 36px;background:#fff;opacity:0}
+.res h3{font-weight:900;font-size:46px;color:#d6336c;margin-bottom:22px;text-align:center}
+.card{border-radius:24px;background:#f6f8f7;padding:22px 26px;margin-bottom:18px}
+.card b{display:block;font-size:38px;font-weight:900}
+.card span{display:inline-block;margin:10px 8px 0 0;font-size:28px;font-weight:700;background:#fff3bf;border-radius:10px;padding:4px 14px}
+.tap{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(214,51,108,.35);border:5px solid #d6336c;opacity:0}
+#cap4{position:absolute;left:60px;right:140px;top:200px;text-align:center}
+.arrow{display:inline-block;width:0;height:0;border-left:46px solid transparent;border-right:46px solid transparent;border-top:60px solid #fff;margin-top:30px}
+.tag{display:inline-block;background:#ffd43b;color:#18223a;font-weight:900;font-size:58px;border-radius:16px;padding:14px 34px;white-space:nowrap}
+.note{position:absolute;left:60px;top:1500px;font-weight:500;font-size:34px;opacity:.75}
+.rcard{background:#fff;border-radius:40px;padding:50px 40px;margin-top:50px;box-shadow:0 16px 0 rgba(214,51,108,.18);border:6px solid #d6336c}
+.rt{font-weight:900;font-size:84px;line-height:1.3;white-space:nowrap}
+.rtags{margin-top:30px}
+.rtags span{display:inline-block;background:#fff3bf;font-weight:900;font-size:44px;border-radius:14px;padding:8px 22px;margin:8px 6px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 0-3s 課題：具体的な1人 -->
+  <section class="scene" id="s1" data-t="0,3.05">
+    <div class="center" style="top:430px">
+      <div class="el tag" data-a="up" data-t="0.05">たとえば、62歳のAさん</div>
+      <div class="el mid" data-a="up" data-t="0.3" style="margin-top:60px">スーパーのレジ歴20年。</div>
+      <div class="el big" data-a="pop" data-t="1.1" style="margin-top:80px">膝が痛くて、<br>もう立てない…</div>
+    </div>
+    <div class="note">※ 登場人物・結果はイメージです</div>
+  </section>
+
+  <!-- 3-6s 共感 -->
+  <section class="scene" id="s2" data-t="3,6.05">
+    <div class="center" style="top:520px">
+      <div class="el mid" data-a="left" data-t="3.1">店長に言われた。</div>
+      <div class="el big" data-a="left" data-t="3.6" style="margin-top:40px">「立てないなら<br>難しいね」</div>
+      <div class="el big pink" data-a="pop" data-t="4.7" style="margin-top:100px">でも、<br><span class="mark">まだ働きたい。</span></div>
+    </div>
+  </section>
+
+  <!-- 6-10s Aさんが4問に答える -->
+  <section class="scene" id="s4" data-t="6,10.05">
+    <div id="cap4">
+      <div class="el mid" data-a="up" data-t="6.05">Aさんが<span class="pink" style="font-weight:900">4問</span>に答えると…</div>
+    </div>
+    <div id="phone" class="el" data-a="phone" data-t="6.1">
+      <div id="screen">
+        <div class="appbar">働ける職場さがし</div>
+        <div class="prog"><i></i><i></i><i></i><i></i></div>
+        <div class="qwrap" id="qwrap">
+          <div class="qno" id="qno">Q1 / 4</div>
+          <div class="qtext" id="qtext"></div>
+          <div id="opts"></div>
+        </div>
+        <div class="tap" id="tap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10-13s 具体的な結果 -->
+  <section class="scene" id="s3" data-t="10,13.05">
+    <div class="center" style="top:300px">
+      <div class="el mid" data-a="up" data-t="10.05">見つかったのは──</div>
+      <div class="el rcard" data-a="pop" data-t="10.4">
+        <div class="rt">物流倉庫の<br>「検品」の仕事</div>
+        <div class="rtags"><span>座ってできる</span><span>1日4時間</span><span>週3日〜</span></div>
+      </div>
+      <div class="el small" data-a="up" data-t="11.4" style="margin-top:60px">レジで鍛えた<br><span class="mark">「数えるのが正確」</span>が<br>そのまま活きる。</div>
+    </div>
+    <div class="note">※ 登場人物・結果はイメージです</div>
+  </section>
+
+  <!-- 13-15s 訴求 -->
+  <section class="scene" id="s5" data-t="13,15.1">
+    <div class="center" style="top:560px">
+      <div class="el mid" data-a="up" data-t="13.1">あなたの「ここなら」も、<br>4問で見つかる。</div>
+      <div class="el big" data-a="pop" data-t="13.6" style="margin-top:110px;font-size:96px">プロフィールの<br>リンクから</div>
+      <div class="el" data-a="bounce" data-t="14.0"><span class="arrow"></span></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const DUR = 15;
+const Q = [
+  {q:'いちばんつらいのは？', o:['膝','腰','足のうら'], s:0},
+  {q:'続けて立てるのは？', o:['30分くらい','1時間くらい','2時間以上'], s:0},
+  {q:'あると助かるのは？', o:['椅子','こまめな休憩','サポーター'], s:0},
+  {q:'働きたい時間は？', o:['1日4時間まで','1日6時間まで','フルタイム'], s:0},
+];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+
+function setQ(i, selected){
+  document.getElementById('qno').textContent=`Q${i+1} / 4`;
+  document.getElementById('qtext').textContent=Q[i].q;
+  document.getElementById('opts').innerHTML=Q[i].o.map((o,k)=>
+    `<div class="opt${selected&&k===Q[i].s?' sel':''}">${o}</div>`).join('');
+  document.querySelectorAll('.prog i').forEach((e,k)=>e.classList.toggle('on',k<=i));
+}
+
+function render(t){
+  document.querySelectorAll('.scene').forEach(s=>{
+    const [a,b]=s.dataset.t.split(',').map(Number);
+    let op = t<a||t>=b ? 0 : Math.min(clamp((t-a)/0.15), clamp((b-t)/0.12));
+    if(a===0) op = t<b ? Math.min(1, clamp((b-t)/0.12)) : 0;
+    if(b>15) op = t>=a ? clamp((t-a)/0.15) : 0;
+    s.style.opacity=op;
+  });
+  document.querySelectorAll('.el').forEach(e=>{
+    const p=(t-Number(e.dataset.t))/0.4, a=e.dataset.a;
+    let o=clamp(p*1.6), tr='';
+    if(a==='pop') tr=`scale(${0.6+0.4*back(p)})`;
+    else if(a==='up') tr=`translateY(${60*(1-ease(p))}px)`;
+    else if(a==='left') tr=`translateX(${-120*(1-ease(p))}px)`;
+    else if(a==='phone') tr=`translateY(${500*(1-ease((t-Number(e.dataset.t))/0.5))}px)`;
+    else if(a==='bounce') tr=`translateY(${Math.abs(Math.sin((t-14)*6))*-30}px)`;
+    e.style.opacity=o; e.style.transform=tr;
+  });
+  // app flow: 4 questions, 9.6s .. 12.0s, then result
+  const start=6.6, per=0.8;
+  const k=Math.floor((t-start)/per);
+  const tap=document.getElementById('tap');
+  if(t<start){ setQ(0,false); tap.style.opacity=0; }
+  else if(k<4){
+    const local=(t-start)-k*per;
+    const sel=local>0.32;
+    setQ(k,sel);
+    // tap ripple on selected option
+    const y=190+40+12+60+26 + Q[k].s*(18+96) + 10;
+    tap.style.left='420px'; tap.style.top=y+'px';
+    const tp=(local-0.22)/0.25;
+    tap.style.opacity= tp>0&&tp<1 ? 1-tp : 0;
+    tap.style.transform=`scale(${0.6+tp*0.8})`;
+  } else { setQ(3,true); tap.style.opacity=0; }
+}
+window.render=render;
+
+// 通常再生（ブラウザで開いたとき）
+if(!location.search.includes('capture')){
+  const st=document.getElementById('stage');
+  const fit=()=>{const s=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform=`scale(${s})`};
+  fit(); addEventListener('resize',fit);
+  let t0=performance.now();
+  (function loop(now){render(((now-t0)/1000)%DUR);requestAnimationFrame(loop)})(t0);
+}
+render(0);
+</script>
+</body>
+</html>
