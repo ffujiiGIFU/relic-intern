@@ -1,4 +1,4 @@
-import type { SelfAssessment, Support, Workplace, RequiredCondition } from "@/types";
+import type { CaseReactionValue, RequiredCondition, SelfAssessment, Support, TestResultValue, Workplace } from "@/types";
 import { MOTION_TO_SUPPORTS } from "@/data/labels";
 
 /** 本人が選んだサポートと、つらい動作から考えられる追加のサポート */
@@ -55,4 +55,18 @@ export function checkConditions(w: Workplace, a: SelfAssessment): ConditionCheck
       note: hard ? "どのサポートで補えるか、確認テストで試そう" : undefined,
     };
   });
+}
+
+/** お試しの当日に確かめること：「私もそう思っていた」事例、むずかしい・わからないのテスト、届いていない条件 */
+export function trialChecklist(
+  w: Workplace,
+  a: SelfAssessment,
+  reactions: Record<string, CaseReactionValue>,
+  results: Record<string, TestResultValue>,
+) {
+  return {
+    cases: w.mismatch_cases.filter((c) => reactions[c.id] === "same"),
+    tests: w.self_tests.filter((t) => results[t.id] === "ng" || results[t.id] === "unsure"),
+    conditions: checkConditions(w, a).filter((c) => c.gap),
+  };
 }

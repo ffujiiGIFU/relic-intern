@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Briefcase, ClipboardCheck, Lightbulb } from "lucide-react";
+import { ArrowRight, Briefcase, ClipboardCheck, Handshake } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { getAssessment } from "@/lib/repository";
@@ -8,7 +8,7 @@ import { getAssessment } from "@/lib/repository";
 const STEPS = [
   { icon: ClipboardCheck, title: "いまの体のことを入力", text: "つらい動作と「これがあれば働ける」と思うサポートを選びます（4問・約1分）" },
   { icon: Briefcase, title: "「ここなら可能かも」な職場", text: "必要なサポートを用意できる職場が見つかります" },
-  { icon: Lightbulb, title: "思い込みとのズレに気づく", text: "職場が先に示す条件・過去の事例・確認テストで、働く姿を具体的に確かめます" },
+  { icon: Handshake, title: "お試しで働いてみる", text: "職場が先に示す条件・過去の事例・確認テストで自分にできそうか確かめてから、お試しに申し込めます" },
 ];
 
 export default function Home() {

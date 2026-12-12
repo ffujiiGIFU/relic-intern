@@ -4,3 +4,5 @@
 
 html, body { background: #FAF8F5; color: #2B2B2B; }
 body { font-size: 17px; -webkit-tap-highlight-color: transparent; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }

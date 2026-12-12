@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { JOB_LABELS, SUPPORT_LABELS } from "@/data/labels";
-import { getAssessment, listWorkplaces } from "@/lib/repository";
+import { getAssessment, listTrialRequests, listWorkplaces } from "@/lib/repository";
 import { allNeededSupports, matchCount, suggestSupports } from "@/lib/matching";
 import type { SelfAssessment, Support, Workplace } from "@/types";
 
@@ -28,6 +28,7 @@ export default function Result() {
   const navigate = useNavigate();
   const [assessment, setAssessment] = useState<SelfAssessment | null>(null);
   const [workplaces, setWorkplaces] = useState<Workplace[]>([]);
+  const [requestedIds, setRequestedIds] = useState<string[]>([]);
 
   useEffect(() => {
     (async () => {
@@ -38,6 +39,7 @@ export default function Result() {
       }
       setAssessment(a);
       setWorkplaces(await listWorkplaces());
+      setRequestedIds((await listTrialRequests()).map((t) => t.workplace_id));
     })();
   }, [navigate]);
 
@@ -87,6 +89,9 @@ export default function Result() {
               <Link key={w.id} to={`/workplaces/${w.id}`} className="block">
                 <Card className="h-full transition hover:border-brand active:scale-[0.99]">
                   <div className="flex flex-wrap gap-2">
+                    {requestedIds.includes(w.id) && (
+                      <span className="rounded-full bg-caution px-3 py-1 text-sm font-bold text-ink">申し込み済み</span>
+                    )}
                     {m.hit >= Math.ceil(m.total / 2) && (
                       <span className="rounded-full bg-brand px-3 py-1 text-sm font-bold text-white">ここなら可能かも</span>
                     )}

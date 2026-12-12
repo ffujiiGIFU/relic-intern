@@ -5,6 +5,7 @@ import Home from "@/pages/Home";
 import Check from "@/pages/Check";
 import Result from "@/pages/Result";
 import WorkplaceDetail from "@/pages/WorkplaceDetail";
+import Trial from "@/pages/Trial";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/check" element={<Check />} />
         <Route path="/result" element={<Result />} />
         <Route path="/workplaces/:id" element={<WorkplaceDetail />} />
+        <Route path="/trial/:workplaceId" element={<Trial />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <Toaster />
